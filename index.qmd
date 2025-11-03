@@ -1,0 +1,648 @@
+---
+title: ""
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    footer: '<span style="color:#ee6331;">github.com/simonpcouch/rpharma-25</span>'
+editor: source
+knitr:
+  opts_chunk:
+    echo: true
+    collapse: true
+    comment: "#>"
+---
+
+<span style="color:#447099; font-size:270%; font-weight:bold;">Practical AI for data science</span> <a href="https://simonpcouch.github.io/chores/"><img src="figures/hex-wall.png" alt="" align="right" height="450"/></a>
+
+<br><br><br>
+<span style="color:#447099">_Simon Couch_ - @simonpcouch</span>
+
+<span style="color:#447099">AI Core Team @ Posit</span>
+
+## Median LinkedIn post (2025)
+
+. . .
+
+<!-- I think there's a third missing thing here, which is that data science work is a lot of mundane tabularizing + coding + integrating sources. -->
+
+:::::: {.columns}
+::: {.column width="50%"}
+
+:::
+::: {.column width="5%"}
+:::
+::: {.column width="45%"}
+::: {style="background-color: #e8e8e8ff; padding: 20px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);"}
+<span style="font-size: 0.6em;">AI will change EVERYTHING about data science. Hear me out...👇</span>
+
+<span style="font-size: 0.6em; color: #888; text-align: right; display: block;">Click to expand</span>
+
+![](figures/robot-typing.png){width="100%" fig-alt="A humanoid robot typing on a laptop in a control room."}
+:::
+:::
+::::::
+
+## Median LinkedIn post (2025)
+
+:::::: {.columns}
+::: {.column width="50%"}
+In AI discourse:
+
+:::incremental
+* Robots (LLM API keys) are free / happily paid for by someone else
+* The Data being Scienced can happily be sent straight to OpenAI's servers
+* Data science can be "one-shotted"
+:::
+:::
+::: {.column width="5%"}
+:::
+::: {.column width="45%"}
+::: {style="background-color: #e8e8e8ff; padding: 20px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);"}
+<span style="font-size: 0.6em;">AI will change EVERYTHING about data science. Hear me out...👇</span>
+
+<span style="font-size: 0.6em; color: #888; text-align: right; display: block;">Click to expand</span>
+
+![](figures/robot-typing.png){width="100%" fig-alt="A humanoid robot typing on a laptop in a control room."}
+:::
+:::
+::::::
+
+## LinkedIn vs. reality
+
+:::::: {.columns}
+
+::: {.column width="50%"}
+In AI discourse:
+
+* Robots (LLM API keys) are free / happily paid for by someone else
+* The Data being Scienced can happily be sent straight to OpenAI's servers
+* Data science can be "one-shotted"
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="45%"}
+In reality:
+
+:::incremental
+* Frontier LLMs cost money
+* Data science happens on mostly sensitive / confidential data
+* Data science is messy, subtle, and context-rich
+:::
+:::
+
+::::::
+
+
+##
+
+<br>
+I want to:
+
+* Show you **what's possible in R** with ellmer
+* Help you imagine **making it work in practice**
+
+# What's possible in R {background-color=#447099}
+
+## Meet ellmer
+
+Talk to LLMs in R
+
+![](figures/ellmer.png){.absolute height="250px" right="0" top="0" fig-alt="The ellmer hex sticker, a colorful elephant in a patchwork of fabrics."}
+
+::: {style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 20px;"}
+
+::: {.fragment style="background-color: #f18760; padding: 12px 24px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); text-align: left; width: 480px;"}
+<span style="color: white; font-size: 1.08em; font-weight: bold;">1. Structured data</span>
+:::
+
+::: {.fragment style="background-color: #6390b3; padding: 12px 24px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); text-align: left; width: 480px;"}
+<span style="color: white; font-size: 1.08em; font-weight: bold;">2. Tool calling</span>
+:::
+
+::: {.fragment style="background-color: #faedc7; padding: 12px 24px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); text-align: left; width: 480px;"}
+<span style="color: #447099; font-size: 1.08em; font-weight: bold;">3. Coding</span>
+:::
+:::
+
+## Meet ellmer
+
+```{r}
+#| eval: false
+library(ellmer)
+
+chat <- chat_anthropic()
+
+chat$chat("Who are you?")
+#> Using model = "claude-sonnet-4-20250514".
+#> 
+#> I'm Claude, an AI assistant created by Anthropic. I'm here to help
+#> with a wide variety of tasks like answering questions, helping with
+#> analysis and research, creative writing, math and coding problems,
+#> and having conversations. Is there something specific I can help
+#> you with today?
+```
+
+![](figures/ellmer.png){.absolute height="250px" right="0" top="0" fig-alt="The ellmer hex sticker, a colorful elephant in a patchwork of fabrics."}
+
+# [Structured data]{style="color: white;"} {background-color=#f18760}
+
+::: footer
+<span style="color:#447099;">github.com/simonpcouch/rpharma-25</span>
+:::
+
+## Structured data
+
+<!-- Your turn -->
+
+```{r}
+#| eval: false
+# How would you extract name and age from this data?
+
+prompts <- list(
+  "I go by Alex. 42 years on this planet and counting.",
+  "Pleased to meet you! I'm Jamal, age 27.",
+  "They call me Li Wei. Nineteen years young.",
+  "Fatima here. Just celebrated my 35th birthday last week.",
+  "The name's Robert - 51 years old and proud of it.",
+  "Kwame here - just hit the big 5-0 this year."
+)
+```
+
+## Structured data
+
+<!-- LLMs are generally good at this sort of task -->
+
+```{r}
+#| eval: false
+chat <- chat_anthropic()
+chat$chat("Extract the name and age from each sentence I give you")
+chat$chat(prompts[[1]])
+#> **Name:** Alex
+#> **Age:** 42
+chat$chat(prompts[[2]])
+#> **Name:** Jamal
+#> **Age:** 27
+chat$chat(prompts[[3]])
+#> **Name:** Li Wei
+#> **Age:** 19
+```
+
+## Structured data
+
+<!-- But wouldn't it be nice to get an R data structure? -->
+
+```{r}
+#| eval: false
+chat$chat(prompts[[3]])
+#> list(
+#>   name = "Li Wei",
+#>   age = 19
+#> )
+```
+
+## Structured data
+
+<!-- Well you can 😀 -->
+
+```{r}
+#| eval: false
+type_person <- type_object(
+  name = type_string(),
+  age = type_number()
+)
+
+chat$chat_structured(prompts[[1]], type = type_person)
+#> List of 2
+#>  $ name: chr "Alex"
+#>  $ age : int 42
+```
+
+## Structured data
+
+<!-- And you can do this to many prompts at once -->
+
+```{r}
+#| eval: false
+parallel_chat_structured(chat, prompts, type = type_person)
+#>     name age
+#> 1   Alex  42
+#> 2  Jamal  27
+#> 3 Li Wei  19
+#> 4 Fatima  35
+#> 5 Robert  51
+#> 6  Kwame  50
+```
+
+## Structured data
+
+<!-- And you're not limited to just text...
+And it's not a lot of code -->
+
+```{r}
+#| eval: false
+paths <- dir("animals", full.names = TRUE)
+images <- lapply(paths, \(x) list(content_image_file(x)))
+
+type_animal_photo <- type_object(
+  animal = type_string(),
+  background_colour = type_string()
+)
+
+parallel_chat_structured(chat, images, type = type_animal_photo)
+```
+
+# [Structured data]{style="color: white;"} {background-color=#f18760}
+
+::: footer
+<span style="color:#447099;">github.com/simonpcouch/rpharma-25</span>
+:::
+
+# [Tool calling]{style="color: white;"} {background-color=#6390b3}
+
+## Tool calling
+
+<!-- LLMs don't have access to live data about the world -->
+
+```{r}
+#| eval: false
+chat <- chat_anthropic()
+chat$chat("What day is it today?")
+#> I don't have access to real-time information, so I can't
+#> tell you what day it is today. You can check your device's
+#> calendar or clock for the current date.
+```
+
+## Tool calling
+
+<!-- A tool is just a function with some extra metadata -->
+
+
+```{r}
+#| eval: false
+today <- tool(
+  function() Sys.Date(),
+  name = "today",
+  description = "Get today's date",
+  arguments = list()
+)
+chat$register_tool(today)
+```
+
+## Tool calling
+
+<!-- Now the model can know what day it is -->
+
+```{r}
+#| eval: false
+chat$chat("What day is it today?")
+#> ◯ [tool call] today()
+#> ● #> "2025-08-16"
+#> Today is August 8, 2025. That's a Friday.
+```
+
+## Tool calling
+
+![](figures/tool-calling-loop-1.png){fig-alt="A diagram of the tool calling. At first, the user sends a message to the LLM reading 'What day is it today?'"}
+
+## Tool calling
+
+![](figures/tool-calling-loop-2.png){fig-alt="A continuation of the previous diagram. Now, the LLM sends a message back to the user that the computer handles automatically, calling the 'today' tool."}
+
+## Tool calling
+
+![](figures/tool-calling-loop.png){fig-alt="A continuation of the previous diagram. Now, once the model has received the current date, it will respond to the user directly, saying 'Today is __'."}
+
+<!-- We can use this to give the LLM traditional computing powers -->
+
+# [Tool calling]{style="color: white;"} {background-color=#6390b3}
+
+# Coding (agents) {background-color=#faedc7}
+
+## Coding agent = LLM calling tools in a loop
+
+...usually giving models the ability to read and write state
+
+## Coding agents
+
+```{r}
+#| eval: false
+chat <- chat_anthropic()
+chat$chat("Delete the csv files in my working directory")
+#> ```bash
+#> rm *.csv
+#> ```
+#>
+#> This will delete all files with the `.csv` extension in your
+#> current working directory.
+```
+
+## Coding agents
+
+```{r}
+#| eval: false
+chat <- chat_anthropic()
+chat$chat("Delete the csv files in my working directory")
+```
+
+Needs to be able to:
+
+* Find files (read state)
+* Delete files (write state)
+
+## Coding agents
+
+```{r}
+#| eval: false
+chat$register_tool(tool(
+  function() dir(),
+  name = "ls",
+  description = "Lists the files in the current directory"
+))
+```
+
+. . .
+
+<br>
+
+<!-- And a tool to write state -->
+
+```{r}
+#| eval: false
+chat$register_tool(tool(
+  function(path) unlink(path),
+  name = "rm",
+  description = "Delete one or more files",
+  arguments = list(
+    path = type_array(type_string())
+  )
+))
+```
+
+## Coding agents
+
+<!-- Now my chat bot can delete files on my computer -->
+
+```{r}
+#| eval: false
+chat$chat("Delete all the csv files in the current directory")
+#> I'll first check what files are in the current directory,
+#> then delete any CSV files.
+```
+
+## Coding agents
+
+<!-- Now my chat bot can delete files on my computer -->
+
+```{r}
+#| eval: false
+chat$chat("Delete all the csv files in the current directory")
+#> I'll first check what files are in the current directory,
+#> then delete any CSV files.
+#> ◯ [tool call] ls()
+```
+
+## Coding agents
+
+<!-- Now my chat bot can delete files on my computer -->
+
+```{r}
+#| eval: false
+chat$chat("Delete all the csv files in the current directory")
+#> I'll first check what files are in the current directory,
+#> then delete any CSV files.
+#> ◯ [tool call] ls()
+#> ● #> 1-coding-boilerplate.R
+#>   #> a.csv
+#>   #> b.csv
+#>   #> …
+```
+
+## Coding agents
+
+<!-- Now my chat bot can delete files on my computer -->
+
+```{r}
+#| eval: false
+chat$chat("Delete all the csv files in the current directory")
+#> I'll first check what files are in the current directory,
+#> then delete any CSV files.
+#> ◯ [tool call] ls()
+#> ● #> 1-coding-boilerplate.R
+#>   #> a.csv
+#>   #> b.csv
+#>   #> …
+#> Now I'll delete the CSV files I found (a.csv and b.csv):
+```
+
+## Coding agents
+
+<!-- Now my chat bot can delete files on my computer -->
+
+```{r}
+#| eval: false
+chat$chat("Delete all the csv files in the current directory")
+#> I'll first check what files are in the current directory,
+#> then delete any CSV files.
+#> ◯ [tool call] ls()
+#> ● #> 1-coding-boilerplate.R
+#>   #> a.csv
+#>   #> b.csv
+#>   #> …
+#> Now I'll delete the CSV files I found (a.csv and b.csv):
+#> ◯ [tool call] rm(path = c("a.csv", "b.csv"))
+```
+
+## Coding agents
+
+<!-- Now my chat bot can delete files on my computer -->
+
+```{r}
+#| eval: false
+chat$chat("Delete all the csv files in the current directory")
+#> I'll first check what files are in the current directory,
+#> then delete any CSV files.
+#> ◯ [tool call] ls()
+#> ● #> 1-coding-boilerplate.R
+#>   #> a.csv
+#>   #> b.csv
+#>   #> …
+#> Now I'll delete the CSV files I found (a.csv and b.csv):
+#> ◯ [tool call] rm(path = c("a.csv", "b.csv"))
+#> ● #> true
+```
+
+## Coding agents
+
+<!-- Now my chat bot can delete files on my computer -->
+
+```{r}
+#| eval: false
+chat$chat("Delete all the csv files in the current directory")
+#> I'll first check what files are in the current directory,
+#> then delete any CSV files.
+#> ◯ [tool call] ls()
+#> ● #> 1-coding-boilerplate.R
+#>   #> a.csv
+#>   #> b.csv
+#>   #> …
+#> Now I'll delete the CSV files I found (a.csv and b.csv):
+#> ◯ [tool call] rm(path = c("a.csv", "b.csv"))
+#> ● #> true
+#> Done. Deleted `a.csv` and `b.csv`.
+```
+
+<!-- Now, deleting files is a pretty small part of doing data science / developing software... -->
+
+## Coding agents: Databot
+
+<video width="100%" controls>
+  <source src="figures/databot.mov" type="video/mp4">
+</video>
+
+:::footer
+<span style="color:#ee6331;">https://positron.posit.co/databot</span>
+:::
+
+## Coding agents: Databot
+
+In Databot, the tools are:
+
+:::::: {.columns}
+::: {.column}
+**Read**
+
+* `run_r_code()`
+:::
+::: {.column}
+**Write** 
+
+* `run_r_code()`
+* `create_quarto_report()`
+:::
+::: 
+
+:::footer
+<span style="color:#ee6331;">positron.posit.co/databot</span>
+:::
+
+## Coding agents: Positron Assistant
+
+<video width="100%" controls>
+  <source src="figures/positron_assistant.mp4" type="video/mp4">
+</video>
+
+:::footer
+<span style="color:#ee6331;">positron.posit.co/assistant</span>
+:::
+
+## Coding agents: Positron Assistant
+
+In Positron Assistant, that's:
+
+:::::: {.columns}
+::: {.column}
+**Read**
+
+* `searchForText()`
+* `getFileContents()`
+* `runRCode()`
+* `runInTerminal()`
+
+...
+
+:::
+::: {.column}
+**Write** 
+
+* `editFile()`
+* `runRCode()`
+* `runInTerminal()`
+
+...
+:::
+::: 
+
+:::footer
+<span style="color:#ee6331;">positron.posit.co/assistant</span>
+:::
+
+## Coding agents: `side::kick()`
+
+<video width="100%" controls>
+  <source src="figures/sidekick.mp4" type="video/mp4">
+</video>
+
+:::footer
+<span style="color:#ee6331;">github.com/simonpcouch/side</span>
+:::
+
+# What's possible in R {background-color=#447099}
+
+
+# Making it work in practice {background-color=#447099}
+
+## Say "Yes" in chat if...
+
+:::incremental
+* Your workplace has some approved, secure deployment of an LLM
+* That LLM is frontier(ish): Claude Sonnet 4, Deepseek V3
+* You're able to access that deployment via a chatbot
+* Someone on your team may have figured out how to connect it to ellmer via an API
+:::
+
+## OpenAI API compatible endpoints
+
+. . . 
+
+In R, e.g. `side::kick()`:
+
+```r
+formals(chat_openai)
+#> [snip]
+#> 
+#> $base_url
+#> Sys.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
+#> 
+#> $api_key
+#> openai_key()
+#> 
+#> [snip]
+#> 
+#> $api_headers
+#> character()
+```
+
+:::footer
+<span style="color:#ee6331;">ellmer.tidyverse.org/reference/chat_openai</span>
+:::
+
+## OpenAI API compatible endpoints
+
+In Positron Assistant: 
+
+![](figures/pa-openai.png){style="display: block; margin: 0 auto;" width="70%" fig-alt="A screenshot of a post 'Positron Assistant now has preview support for Custom Providers (OpenAI compatible)' from Tom Mock."}
+
+:::footer
+<span style="color:#ee6331;">github.com/posit-dev/positron/discussions/9988</span>
+:::
+
+# Practical AI for data science  {background-color=#447099}
+
+<!-- In 2017, when "AI" was support vector machines, we were big on this "Serious Data Science" idea—despite all the hype, there was some real utility to this technology. We feel the same way, and meeting you where you are in your LLM deployment is part of our approach to "Serious AI". -->
+
+##
+
+![](figures/ai-newsletter){fig-alt="A screenshot of the Posit Blog with two entries of the AI Newsletter shown at the top. Both are titled with their date and authored by Sara Altman and myself."}
+
+:::footer
+<span style="color:#ee6331;">https://posit.co/blog/?post_tag=ai-newsletter</span>
+:::
+
+##
+
+![](figures/ending_slide.png){fig-alt="A screenshot of a mock conversation with a chatbot. The user says 'Please help me express my gratefulness for the chance to speak at R/Pharma 2025.' The chat bot then replies 'Thanks so much for coming by.🙂 For slides and references: github.com/simonpcouch/rpharma-25'."}
+
+:::footer
+:::
