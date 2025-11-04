@@ -102,7 +102,7 @@
     "href": "index.html#tool-calling-3",
     "title": "",
     "section": "Tool calling",
-    "text": "Tool calling\n\n\nchat$chat(\"What day is it today?\")\n#&gt; ◯ [tool call] today()\n#&gt; ● #&gt; \"2025-08-16\"\n#&gt; Today is August 8, 2025. That's a Friday."
+    "text": "Tool calling\n\n\nchat$chat(\"What day is it today?\")\n#&gt; ◯ [tool call] today()\n#&gt; ● #&gt; \"2025-08-08\"\n#&gt; Today is August 8, 2025. That's a Friday."
   },
   {
     "objectID": "index.html#tool-calling-4",
